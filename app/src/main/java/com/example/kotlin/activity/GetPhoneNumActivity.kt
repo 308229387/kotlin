@@ -7,7 +7,7 @@ import android.os.Bundle
 import android.telephony.TelephonyManager
 import com.example.kotlin.base.BaseActivity
 import com.example.kotlin.databinding.ActivityPhoneNumBinding
-import com.tbruyelle.rxpermissions3.RxPermissions
+//import com.tbruyelle.rxpermissions3.RxPermissions
 
 /**
  * Author: sym
@@ -27,20 +27,20 @@ class GetPhoneNumActivity : BaseActivity<ActivityPhoneNumBinding>() {
 
     @SuppressLint("MissingPermission", "HardwareIds")
     private fun getPermissions() {
-        val permissions = RxPermissions(this)
-        permissions.request(Manifest.permission.READ_PHONE_STATE)
-            .subscribe {
-                if (it) {
-                    val tm = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
-                    if (tm.line1Number!=null) {
-                        viewBind.phoneNumText.text = tm.line1Number
-                    } else {
-                        viewBind.phoneNumText.text = "无手机卡"
-                    }
-                } else {
-                    viewBind.phoneNumText.text = "未获取到权限"
-                }
-            }
+//        val permissions = RxPermissions(this)
+//        permissions.request(Manifest.permission.READ_PHONE_STATE)
+//            .subscribe {
+//                if (it) {
+//                    val tm = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+//                    if (tm.line1Number!=null) {
+//                        viewBind.phoneNumText.text = tm.line1Number
+//                    } else {
+//                        viewBind.phoneNumText.text = "无手机卡"
+//                    }
+//                } else {
+//                    viewBind.phoneNumText.text = "未获取到权限"
+//                }
+//            }
 
     }
 

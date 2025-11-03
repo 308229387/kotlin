@@ -3,7 +3,7 @@ package com.example.kotlin.activity
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.example.kotlin.R
-import kotlinx.android.synthetic.main.activity_algorithm_detail.*
+import com.example.kotlin.databinding.ActivityAlgorithmDetailBinding
 
 /**
  * Author: sym
@@ -11,13 +11,21 @@ import kotlinx.android.synthetic.main.activity_algorithm_detail.*
  * Describe:
  */
 class AlgorithmDetailActivity : AppCompatActivity() {
+
+    // 1. 声明 Binding 对象
+    private lateinit var binding: ActivityAlgorithmDetailBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_algorithm_detail)
 
+        // 2. 用 Binding 加载布局（替换原有的 setContentView）
+        binding = ActivityAlgorithmDetailBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
         if (intent.getIntExtra("image", 0) != null) {
-            img.setImageResource(intent.getIntExtra("image", 0))
-            img.enable()
+            binding.img.setImageResource(intent.getIntExtra("image", 0))
+            binding.img.enable()
         }
 
     }
